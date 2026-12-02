@@ -1,0 +1,21 @@
+modLoader="javafml"
+loaderVersion="[36,)"
+license="All Rights Reserved"
+[[mods]]
+modId="ben10"
+version="1.0.0"
+displayName="Ben 10 Ultimate Omnitrix"
+authors="Ale Marcuzzi"
+description='''Omnitrix funcional: diez formas alienígenas, transformación y habilidades.''' 
+[[dependencies.ben10]]
+modId="forge"
+mandatory=true
+versionRange="[36.2.42,37)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.ben10]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.16.5,1.17)"
+ordering="NONE"
+side="BOTH"
