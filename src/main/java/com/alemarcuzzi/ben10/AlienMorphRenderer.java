@@ -62,7 +62,7 @@ public final class AlienMorphRenderer {
         AlienModel model = new AlienModel(form);
         model.prepareMobModel(player, limbSwing, limbAmount, partial);
         model.setupAnim(player, limbSwing, limbAmount, player.tickCount + partial,
-                player.yHeadRot - player.yBodyRot, player.getXRot());
+                player.yHeadRot - player.yBodyRot, player.xRot);
 
         MatrixStack stack = event.getMatrixStack();
         stack.pushPose();
