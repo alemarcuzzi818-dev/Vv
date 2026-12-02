@@ -78,7 +78,7 @@ public class Ben10Mod {
         // Ultimate forms
         "Ultimate Swampfire", "Ultimate Echo Echo", "Ultimate Humungousaur", "Ultimate Spidermonkey",
         "Ultimate Big Chill", "Ultimate Wildmutt", "Ultimate Cannonbolt", "Ultimate Way Big",
-        "Ultimate Arctiguana", "Ultimate Grey Matter", "Ultimate Rath", "Ultimate Gravattack",
+        "Ultimate Arctiguana", "Ultimate Rath", "Ultimate Gravattack",
         // Reboot forms
         "Overflow", "Slapback", "Shock Rock", "Gax"
     };
