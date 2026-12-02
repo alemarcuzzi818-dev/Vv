@@ -13,7 +13,7 @@
 - **Calibrado**: 23 aliens al alcanzar nivel 20.
 - **Supremo**: 40 formas al alcanzar nivel 40.
 
-La lista incluye Heatblast, Four Arms, Diamondhead, XLR8, Wildmutt, Grey Matter, Stinkfly, Ripjaws, Upgrade, Ghostfreak y 30 formas adicionales desbloqueables.
+La lista incluye Heatblast, Four Arms, Diamondhead, XLR8, Wildmutt, Grey Matter, Stinkfly, Ripjaws, Upgrade, Ghostfreak y 38 formas adicionales desbloqueables, incluidas ocho formas Ultimate.
 
 ## Modelos 3D incluidos
 El mod incorpora diez figuras coleccionables 3D originales en formato OBJ: Heatblast, Four Arms, Diamondhead, XLR8, Wildmutt, Grey Matter, Stinkfly, Ripjaws, Upgrade y Ghostfreak. Se encuentran en el inventario creativo, pestaña Decoraciones.
