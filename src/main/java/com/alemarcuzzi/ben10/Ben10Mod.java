@@ -191,13 +191,13 @@ public class Ben10Mod {
             });
         }
         @Mod.EventBusSubscriber(modid = MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
-        public static class ClientTick {
+        public static class ClientInput {
             @SubscribeEvent
-            public static void tick(TickEvent.ClientTickEvent event) {
-                if (event.phase != TickEvent.Phase.END || Minecraft.getInstance().player == null) return;
-                if (transformKey != null && transformKey.consumeClick()) CHANNEL.sendToServer(new TransformPacket(0));
-                if (humanKey != null && humanKey.consumeClick()) CHANNEL.sendToServer(new TransformPacket(1));
-                if (abilityKey != null && abilityKey.consumeClick()) CHANNEL.sendToServer(new TransformPacket(2));
+            public static void onKey(net.minecraftforge.client.event.InputEvent.KeyInputEvent event) {
+                if (Minecraft.getInstance().player == null || event.getAction() != GLFW.GLFW_PRESS) return;
+                if (event.getKey() == GLFW.GLFW_KEY_X) CHANNEL.sendToServer(new TransformPacket(0));
+                if (event.getKey() == GLFW.GLFW_KEY_B) CHANNEL.sendToServer(new TransformPacket(1));
+                if (event.getKey() == GLFW.GLFW_KEY_G) CHANNEL.sendToServer(new TransformPacket(2));
             }
         }
     }
