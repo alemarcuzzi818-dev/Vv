@@ -527,6 +527,90 @@ public final class AlienMorphRenderer {
                     add(body, 4, 4, 2, 3, 9, 3, 0, 0);
                     break;
             }
+            // Classic-series pixel-block detailing: separate color plates and recognizable silhouettes.
+            switch (form) {
+                case 0: // Heatblast — black volcanic body, glowing yellow magma and flame crown
+                    add(head, -3, -13, -1, 2, 5, 3, 0, 0);
+                    add(head, 1, -12, -1, 2, 4, 3, 0, 0);
+                    addAccent(-3, -7, -3.5F, 6, 2, 1, 1.0F, 0.78F, 0.12F);
+                    addAccent(-3, 2, -3.2F, 2, 7, 1, 1.0F, 0.72F, 0.08F);
+                    addAccent(1, 5, -3.2F, 2, 5, 1, 1.0F, 0.42F, 0.04F);
+                    addAccent(-4, 8, -2.5F, 3, 2, 1, 1.0F, 0.76F, 0.10F);
+                    break;
+                case 1: // Four Arms — white chest panel, black center stripe, four distinct arms
+                    addAccent(-5, 1, -3.25F, 10, 8, 1, 0.90F, 0.88F, 0.80F);
+                    addAccent(-1, 1, -3.45F, 2, 10, 1, 0.035F, 0.035F, 0.035F);
+                    addAccent(-6, 10, -3.2F, 12, 2, 1, 0.025F, 0.025F, 0.025F);
+                    addAccent(-8, 4, -1.5F, 3, 3, 2, 0.06F, 0.06F, 0.06F);
+                    addAccent(5, 4, -1.5F, 3, 3, 2, 0.06F, 0.06F, 0.06F);
+                    break;
+                case 2: // Diamondhead — angular shoulder crystals, chest crystal and cyan facets
+                    add(head, -6, -4, 1, 3, 6, 3, 0, 0);
+                    add(head, 3, -4, 1, 3, 6, 3, 0, 0);
+                    add(body, -8, 1, 0, 3, 7, 3, 0, 0);
+                    add(body, 5, 1, 0, 3, 7, 3, 0, 0);
+                    addAccent(-2, 2, -3.35F, 4, 5, 1, 0.15F, 0.96F, 0.88F);
+                    addAccent(-4, -5, -3.2F, 2, 2, 1, 0.05F, 0.18F, 0.20F);
+                    addAccent(2, -5, -3.2F, 2, 2, 1, 0.05F, 0.18F, 0.20F);
+                    break;
+                case 3: // XLR8 — black aerodynamic visor, cyan chest lines and runner calves
+                    add(head, -4, -5, -3.6F, 8, 3, 1, 0, 0);
+                    addAccent(-3, -5, -3.9F, 6, 2, 1, 0.015F, 0.025F, 0.04F);
+                    addAccent(-3, 2, -2.3F, 2, 8, 1, 0.10F, 0.85F, 0.95F);
+                    addAccent(1, 2, -2.3F, 2, 8, 1, 0.10F, 0.85F, 0.95F);
+                    add(rightLeg, -1, 8, -3, 4, 3, 2, 0, 0);
+                    add(leftLeg, -2, 8, -3, 4, 3, 2, 0, 0);
+                    break;
+                case 4: // Wildmutt — eyeless muzzle, mane ridges, heavy paws and claws
+                    for (int i = 0; i < 4; i++) add(head, -5 + i * 3, -8, 2, 2, 4, 3, 0, 0);
+                    addAccent(-3, 1, -3.4F, 6, 2, 1, 0.16F, 0.08F, 0.025F);
+                    addAccent(-5, 7, -2.8F, 2, 3, 1, 0.10F, 0.06F, 0.025F);
+                    addAccent(3, 7, -2.8F, 2, 3, 1, 0.10F, 0.06F, 0.025F);
+                    add(rightArm, -1, 8, -2, 5, 3, 5, 0, 0);
+                    add(leftArm, -4, 8, -2, 5, 3, 5, 0, 0);
+                    break;
+                case 5: // Grey Matter — Galvan head, large luminous eyes, tiny limbs
+                    addAccent(-3, -5, -4.2F, 2, 2, 1, 0.88F, 0.96F, 0.42F);
+                    addAccent(1, -5, -4.2F, 2, 2, 1, 0.88F, 0.96F, 0.42F);
+                    addAccent(-2, 2, -2.6F, 4, 3, 1, 0.32F, 0.50F, 0.22F);
+                    add(rightLeg, -1, 5, -2, 3, 3, 3, 0, 0);
+                    add(leftLeg, -2, 5, -2, 3, 3, 3, 0, 0);
+                    break;
+                case 6: // Stinkfly — four insect wings, compound eyes, segmented abdomen
+                    add(head, -5, -5, -4, 3, 4, 3, 0, 0);
+                    add(head, 2, -5, -4, 3, 4, 3, 0, 0);
+                    add(body, -2, 8, 1, 4, 5, 5, 0, 0);
+                    addAccent(-2, -5, -4.2F, 4, 3, 1, 0.84F, 0.90F, 0.30F);
+                    addAccent(-2, 5, -2.8F, 4, 1, 1, 0.18F, 0.30F, 0.05F);
+                    addAccent(-12, 1, 1, 8, 1, 1, 0.78F, 0.90F, 0.38F);
+                    addAccent(4, 1, 1, 8, 1, 1, 0.78F, 0.90F, 0.38F);
+                    break;
+                case 7: // Ripjaws — shark jaw, gill slits, dorsal fin and webbed hands
+                    add(head, -2, -12, 0, 4, 4, 3, 0, 0);
+                    addAccent(-3, 1, -4.2F, 6, 3, 1, 0.12F, 0.18F, 0.13F);
+                    addAccent(-2, 2, -4.5F, 4, 1, 1, 0.92F, 0.90F, 0.74F);
+                    addAccent(-7, 3, -1.0F, 2, 5, 1, 0.48F, 0.18F, 0.16F);
+                    addAccent(5, 3, -1.0F, 2, 5, 1, 0.48F, 0.18F, 0.16F);
+                    add(body, -1, 10, 2, 2, 4, 5, 0, 0);
+                    break;
+                case 8: // Upgrade — black techno-organic body with neon green circuit paths
+                    addAccent(-5, 1, -3.4F, 2, 9, 1, 0.12F, 0.95F, 0.16F);
+                    addAccent(3, 1, -3.4F, 2, 9, 1, 0.12F, 0.95F, 0.16F);
+                    addAccent(-3, 7, -3.45F, 6, 2, 1, 0.10F, 0.90F, 0.12F);
+                    addAccent(-3, -5, -3.5F, 6, 2, 1, 0.12F, 0.96F, 0.18F);
+                    addAccent(-5, 3, -2.0F, 2, 5, 1, 0.12F, 0.92F, 0.14F);
+                    addAccent(3, 3, -2.0F, 2, 5, 1, 0.12F, 0.92F, 0.14F);
+                    break;
+                case 9: // Ghostfreak — pale ectoplasmic body, black chest stripe and single eye
+                    addAccent(-4, 0, -3.25F, 8, 10, 1, 0.90F, 0.91F, 0.89F);
+                    addAccent(-1, 0, -3.5F, 2, 10, 1, 0.035F, 0.045F, 0.06F);
+                    addAccent(-2, -5, -4.0F, 4, 2, 1, 0.08F, 0.72F, 0.66F);
+                    add(head, -4, -7, 1, 2, 6, 2, 0, 0);
+                    add(head, 2, -7, 1, 2, 6, 2, 0, 0);
+                    add(body, -6, 10, 2, 2, 8, 2, 0, 0);
+                    add(body, 4, 10, 2, 2, 8, 2, 0, 0);
+                    break;
+            }
             // Contrast marks: the insignia is a separate color layer, not a flat skin tint.
             if (dark != 0) addAccent(-1, 10, -2.4F, 2, 2, 1,
                     ((dark >> 16) & 255) / 255.0F,
