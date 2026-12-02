@@ -39,7 +39,7 @@ public final class AlienMorphRenderer {
         0xA7864A, 0x29356A, 0xA58C3F, 0x7C9D58, 0x285083, 0xAD5732, 0xC8D5D7, 0x293E36, 0xC23A3D, 0x80383D,
         0x78AF43, 0xB05A3A, 0x6FA0BB, 0xC5D9BB, 0x9C765C, 0xDDBA50, 0xA27B36, 0x4D9EB4, 0x73963A, 0x66788C,
         0x929C9B, 0xBCA274, 0x79354C, 0xB95C22, 0x2B85C0, 0x647E2C, 0x573E70, 0x2E9DBD, 0x9D452F, 0x75513A,
-        0xB96748, 0x427C9D, 0x687C60, 0xA16337, 0x71454E, 0x398FBD, 0x83A64C, 0x6AA6B9, 0x456D99
+        0xB96748, 0x427C9D, 0xA16337, 0x71454E, 0x398FBD, 0x83A64C, 0x6AA6B9, 0x456D99
     };
 
     private AlienMorphRenderer() {}
@@ -495,37 +495,33 @@ public final class AlienMorphRenderer {
                     add(head, -4, -11, -3, 8, 6, 5, 0, 0);
                     add(body, -6, 1, -3, 12, 8, 6, 0, 0);
                     break;
-                case 72: // Ultimate Grey Matter
-                    add(head, -5, -4, -4, 10, 7, 7, 0, 0);
-                    add(body, -3, 0, -2, 6, 8, 4, 0, 0);
-                    break;
-                case 73: // Ultimate Rath
+                case 72: // Ultimate Rath
                     add(head, -6, -10, -3, 4, 5, 4, 0, 0);
                     add(head, 3, -10, -3, 4, 5, 4, 0, 0);
                     add(rightArm, -2, 7, -2, 5, 5, 5, 0, 0);
                     add(leftArm, -3, 7, -2, 5, 5, 5, 0, 0);
                     break;
-                case 74: // Ultimate Gravattack
+                case 73: // Ultimate Gravattack
                     add(body, -8, -1, -4, 16, 14, 8, 0, 0);
                     add(head, -5, -10, -4, 10, 7, 6, 0, 0);
                     break;
 
-                case 75: // Reboot Overflow: water tanks and forearm blasters
+                case 74: // Reboot Overflow: water tanks and forearm blasters
                     add(body, -6, 0, -3, 12, 10, 6, 0, 0);
                     add(rightArm, -2, 4, -3, 5, 7, 5, 0, 0);
                     add(leftArm, -3, 4, -3, 5, 7, 5, 0, 0);
                     break;
-                case 76: // Reboot Slapback: duplicate-stack body plates
+                case 75: // Reboot Slapback: duplicate-stack body plates
                     add(body, -6, 0, -3, 12, 5, 6, 0, 0);
                     add(body, -5, 5, -3, 10, 5, 6, 0, 0);
                     add(body, -4, 10, -3, 8, 4, 6, 0, 0);
                     break;
-                case 77: // Reboot Shock Rock: energy armor and crystal spikes
+                case 76: // Reboot Shock Rock: energy armor and crystal spikes
                     add(head, -4, -11, -3, 8, 5, 5, 0, 0);
                     add(body, -7, 0, -3, 3, 9, 5, 0, 0);
                     add(body, 4, 0, -3, 3, 9, 5, 0, 0);
                     break;
-                case 78: // Reboot Gax: cephalopod head and tentacle arms
+                case 77: // Reboot Gax: cephalopod head and tentacle arms
                     add(head, -5, -10, -4, 10, 7, 7, 0, 0);
                     add(body, -7, 4, 2, 3, 9, 3, 0, 0);
                     add(body, 4, 4, 2, 3, 9, 3, 0, 0);
@@ -539,9 +535,9 @@ public final class AlienMorphRenderer {
         }
 
         private float getSizeScale(int form) {
-            if (form == 5 || form == 33 || form == 72 || form == 76) return 0.72F;
+            if (form == 5 || form == 33 || form == 75) return 0.72F;
             if (form == 18 || form == 70) return 1.45F;
-            if (form == 24 || form == 65 || form == 49 || form == 74) return 1.18F;
+            if (form == 24 || form == 64 || form == 49 || form == 73) return 1.18F;
             if (form == 31 || form == 59 || form == 67) return 1.10F;
             return 1.0F;
         }
@@ -627,13 +623,12 @@ public final class AlienMorphRenderer {
                 case 69: bw = 12; bh = 12; bd = 8; hw = 8; hh = 7; hd = 8; aw = 5; break;
                 case 70: hw = 11; hh = 10; hd = 9; bw = 14; bh = 16; bd = 8; aw = 7; ah = 15; lw = 7; lh = 15; break;
                 case 71: hw = 8; hh = 8; hd = 8; bw = 9; bh = 13; bd = 6; break;
-                case 72: hw = 10; hh = 10; hd = 9; bw = 5; bh = 8; bd = 4; aw = 2; ah = 6; lw = 3; lh = 7; break;
-                case 73: hw = 9; hh = 8; hd = 8; bw = 10; bh = 13; bd = 6; aw = 5; break;
-                case 74: bw = 13; bh = 14; bd = 8; hw = 10; hh = 9; hd = 9; aw = 6; break;
-                case 75: bw = 9; bh = 12; bd = 6; aw = 5; break;
-                case 76: bw = 8; bh = 13; bd = 5; aw = 4; ah = 11; break;
-                case 77: bw = 10; bh = 13; bd = 6; hw = 9; hh = 8; hd = 8; aw = 5; break;
-                case 78: hw = 10; hh = 9; hd = 9; bw = 8; bh = 12; bd = 5; aw = 4; break;
+                case 72: hw = 9; hh = 8; hd = 8; bw = 10; bh = 13; bd = 6; aw = 5; break;
+                case 73: bw = 13; bh = 14; bd = 8; hw = 10; hh = 9; hd = 9; aw = 6; break;
+                case 74: bw = 9; bh = 12; bd = 6; aw = 5; break;
+                case 75: bw = 8; bh = 13; bd = 5; aw = 4; ah = 11; break;
+                case 76: bw = 10; bh = 13; bd = 6; hw = 9; hh = 8; hd = 8; aw = 5; break;
+                case 77: hw = 10; hh = 9; hd = 9; bw = 8; bh = 12; bd = 5; aw = 4; break;
             }
 
             head = new ModelRenderer(this, 0, 0);
