@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ben10-forge-build
+  group: ben10-voxel-final-build
   cancel-in-progress: true
 
 permissions:
