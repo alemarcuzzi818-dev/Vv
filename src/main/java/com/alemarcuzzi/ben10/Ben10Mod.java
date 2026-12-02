@@ -1,0 +1,204 @@
+package com.alemarcuzzi.ben10;
+
+import net.minecraft.entity.LivingEntity;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.player.ServerPlayerEntity;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemGroup;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.ActionResult;
+import net.minecraft.util.Hand;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.SoundCategory;
+import net.minecraft.util.SoundEvents;
+import net.minecraft.util.math.AxisAlignedBB;
+import net.minecraft.world.World;
+import net.minecraft.potion.EffectInstance;
+import net.minecraft.potion.Effects;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.TickEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.DistExecutor;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+import net.minecraftforge.fml.network.NetworkRegistry;
+import net.minecraftforge.fml.network.simple.SimpleChannel;
+import net.minecraftforge.fml.network.NetworkEvent;
+import net.minecraftforge.fml.network.PacketDistributor;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraft.client.settings.KeyBinding;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.util.InputMappings;
+import net.minecraftforge.fml.client.registry.ClientRegistry;
+import net.minecraftforge.eventbus.api.EventPriority;
+import org.lwjgl.glfw.GLFW;
+
+import java.util.function.Supplier;
+
+@Mod(Ben10Mod.MODID)
+public class Ben10Mod {
+    public static final String MODID = "ben10";
+    private static final String PROTOCOL = "1";
+    public static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
+            new ResourceLocation(MODID, "main"), () -> PROTOCOL,
+            PROTOCOL::equals, PROTOCOL::equals);
+    private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MODID);
+    public static final RegistryObject<Item> OMNITRIX = ITEMS.register("omnitrix",
+            () -> new OmnitrixItem(new Item.Properties().stacksTo(1).tab(ItemGroup.TAB_TOOLS)));
+    public static final String[] ALIENS = {"Heatblast", "Four Arms", "Diamondhead", "XLR8", "Wildmutt", "Grey Matter", "Stinkfly", "Ripjaws", "Upgrade", "Ghostfreak"};
+
+    public Ben10Mod() {
+        IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+        ITEMS.register(bus);
+        CHANNEL.registerMessage(0, TransformPacket.class, TransformPacket::encode, TransformPacket::decode, TransformPacket::handle);
+        MinecraftForge.EVENT_BUS.register(new ServerEvents());
+        bus.addListener(ClientHooks::setup);
+    }
+
+    public static class OmnitrixItem extends Item {
+        public OmnitrixItem(Properties properties) { super(properties); }
+        @Override
+        public ActionResult<ItemStack> use(World world, PlayerEntity player, Hand hand) {
+            if (!world.isClientSide && player instanceof ServerPlayerEntity) {
+                if (player.isShiftKeyDown()) setHuman((ServerPlayerEntity) player);
+                else transformNext((ServerPlayerEntity) player);
+            }
+            return ActionResult.sidedSuccess(player.getItemInHand(hand), world.isClientSide);
+        }
+    }
+
+    public static void transformNext(ServerPlayerEntity player) {
+        int current = player.getPersistentData().getInt("ben10_form");
+        setForm(player, (current + 1) % ALIENS.length);
+    }
+
+    public static void setHuman(ServerPlayerEntity player) {
+        clearFormEffects(player);
+        player.getPersistentData().putInt("ben10_form", -1);
+        player.displayClientMessage(new net.minecraft.util.text.StringTextComponent("§7Omnitrix: forma humana"), true);
+        player.level.playSound(null, player.blockPosition(), SoundEvents.UI_BUTTON_CLICK, SoundCategory.PLAYERS, 0.7F, 0.8F);
+    }
+
+    public static void setForm(ServerPlayerEntity player, int form) {
+        clearFormEffects(player);
+        int safe = Math.floorMod(form, ALIENS.length);
+        player.getPersistentData().putInt("ben10_form", safe);
+        switch (safe) {
+            case 0: player.addEffect(new EffectInstance(Effects.FIRE_RESISTANCE, 20 * 60, 0)); player.addEffect(new EffectInstance(Effects.DAMAGE_BOOST, 20 * 60, 0)); break;
+            case 1: player.addEffect(new EffectInstance(Effects.DAMAGE_BOOST, 20 * 60, 2)); player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 20 * 60, 0)); break;
+            case 2: player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 20 * 60, 1)); player.addEffect(new EffectInstance(Effects.DIG_SPEED, 20 * 60, 1)); break;
+            case 3: player.addEffect(new EffectInstance(Effects.MOVEMENT_SPEED, 20 * 60, 3)); player.addEffect(new EffectInstance(Effects.JUMP, 20 * 60, 1)); break;
+            case 4: player.addEffect(new EffectInstance(Effects.NIGHT_VISION, 20 * 60, 0)); player.addEffect(new EffectInstance(Effects.MOVEMENT_SPEED, 20 * 60, 1)); break;
+            case 5: player.addEffect(new EffectInstance(Effects.DIG_SPEED, 20 * 60, 3)); player.addEffect(new EffectInstance(Effects.MOVEMENT_SPEED, 20 * 60, 0)); break;
+            case 6: player.addEffect(new EffectInstance(Effects.SLOW_FALLING, 20 * 60, 0)); player.addEffect(new EffectInstance(Effects.JUMP, 20 * 60, 2)); break;
+            case 7: player.addEffect(new EffectInstance(Effects.WATER_BREATHING, 20 * 60, 0)); player.addEffect(new EffectInstance(Effects.DOLPHINS_GRACE, 20 * 60, 0)); break;
+            case 8: player.addEffect(new EffectInstance(Effects.DIG_SPEED, 20 * 60, 2)); player.addEffect(new EffectInstance(Effects.DAMAGE_BOOST, 20 * 60, 1)); break;
+            case 9: player.addEffect(new EffectInstance(Effects.INVISIBILITY, 20 * 60, 0)); player.addEffect(new EffectInstance(Effects.NIGHT_VISION, 20 * 60, 0)); break;
+        }
+        player.displayClientMessage(new net.minecraft.util.text.StringTextComponent("§aOmnitrix: " + ALIENS[safe]), true);
+        player.level.playSound(null, player.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundCategory.PLAYERS, 0.6F, 1.3F);
+    }
+
+    private static void clearFormEffects(ServerPlayerEntity player) {
+        player.removeEffect(Effects.FIRE_RESISTANCE); player.removeEffect(Effects.DAMAGE_BOOST);
+        player.removeEffect(Effects.DAMAGE_RESISTANCE); player.removeEffect(Effects.DIG_SPEED);
+        player.removeEffect(Effects.MOVEMENT_SPEED); player.removeEffect(Effects.JUMP);
+        player.removeEffect(Effects.NIGHT_VISION); player.removeEffect(Effects.SLOW_FALLING);
+        player.removeEffect(Effects.WATER_BREATHING); player.removeEffect(Effects.DOLPHINS_GRACE);
+        player.removeEffect(Effects.INVISIBILITY);
+    }
+
+    public static void useAbility(ServerPlayerEntity player) {
+        int form = player.getPersistentData().getInt("ben10_form");
+        if (form < 0 || form >= ALIENS.length) {
+            player.displayClientMessage(new net.minecraft.util.text.StringTextComponent("§cTransformate primero con el Omnitrix."), true);
+            return;
+        }
+        if (player.getCooldowns().isOnCooldown(OMNITRIX.get())) return;
+        player.getCooldowns().addCooldown(OMNITRIX.get(), 50);
+        if (form == 9) {
+            player.addEffect(new EffectInstance(Effects.INVISIBILITY, 160, 0));
+            player.addEffect(new EffectInstance(Effects.MOVEMENT_SPEED, 160, 1));
+        } else if (form == 3 || form == 4 || form == 5 || form == 6 || form == 7 || form == 8) {
+            switch (form) {
+                case 3: player.addEffect(new EffectInstance(Effects.MOVEMENT_SPEED, 160, 5)); player.addEffect(new EffectInstance(Effects.JUMP, 100, 2)); break;
+                case 4: player.addEffect(new EffectInstance(Effects.NIGHT_VISION, 240, 0)); player.addEffect(new EffectInstance(Effects.MOVEMENT_SPEED, 160, 2)); break;
+                case 5: player.addEffect(new EffectInstance(Effects.DIG_SPEED, 200, 5)); break;
+                case 6: player.addEffect(new EffectInstance(Effects.SLOW_FALLING, 200, 0)); player.addEffect(new EffectInstance(Effects.JUMP, 160, 4)); break;
+                case 7: player.addEffect(new EffectInstance(Effects.WATER_BREATHING, 300, 0)); player.addEffect(new EffectInstance(Effects.DOLPHINS_GRACE, 200, 1)); break;
+                case 8: player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 160, 1)); player.addEffect(new EffectInstance(Effects.DIG_SPEED, 160, 4)); break;
+            }
+        } else {
+            AxisAlignedBB area = player.getBoundingBox().inflate(form == 1 ? 5.0D : 4.0D);
+            for (LivingEntity target : player.level.getEntitiesOfClass(LivingEntity.class, area, e -> e != player && e.isAlive())) {
+                target.hurt(net.minecraft.util.DamageSource.playerAttack(player), form == 1 ? 12.0F : 7.0F);
+                if (form == 0) target.setSecondsOnFire(5);
+                if (form == 2) target.addEffect(new EffectInstance(Effects.MOVEMENT_SLOWDOWN, 100, 1));
+            }
+            if (form == 0) player.addEffect(new EffectInstance(Effects.FIRE_RESISTANCE, 200, 0));
+            if (form == 1) player.addEffect(new EffectInstance(Effects.DAMAGE_BOOST, 160, 3));
+            if (form == 2) player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 160, 2));
+        }
+        player.level.playSound(null, player.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundCategory.PLAYERS, 1.0F, 0.7F + player.getRandom().nextFloat() * 0.5F);
+    }
+
+    public static class TransformPacket {
+        private final int action;
+        public TransformPacket(int action) { this.action = action; }
+        public static void encode(TransformPacket msg, net.minecraft.network.PacketBuffer buf) { buf.writeVarInt(msg.action); }
+        public static TransformPacket decode(net.minecraft.network.PacketBuffer buf) { return new TransformPacket(buf.readVarInt()); }
+        public static void handle(TransformPacket msg, Supplier<NetworkEvent.Context> ctx) {
+            NetworkEvent.Context context = ctx.get();
+            context.enqueueWork(() -> {
+                ServerPlayerEntity player = context.getSender();
+                if (player == null) return;
+                if (msg.action == 0) transformNext(player);
+                else if (msg.action == 1) setHuman(player);
+                else if (msg.action == 2) useAbility(player);
+            });
+            context.setPacketHandled(true);
+        }
+    }
+
+    public static class ServerEvents {
+        @SubscribeEvent
+        public void onPlayerTick(TickEvent.PlayerTickEvent event) {
+            if (event.phase != TickEvent.Phase.END || event.player.level.isClientSide) return;
+            if (event.player instanceof ServerPlayerEntity && !event.player.getPersistentData().contains("ben10_form"))
+                event.player.getPersistentData().putInt("ben10_form", -1);
+        }
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    public static class ClientHooks {
+        private static KeyBinding transformKey;
+        private static KeyBinding humanKey;
+        private static KeyBinding abilityKey;
+        public static void setup(FMLClientSetupEvent event) {
+            event.enqueueWork(() -> {
+                transformKey = new KeyBinding("key.ben10.transform", InputMappings.Type.KEYSYM, GLFW.GLFW_KEY_X, "key.categories.ben10");
+                humanKey = new KeyBinding("key.ben10.human", InputMappings.Type.KEYSYM, GLFW.GLFW_KEY_B, "key.categories.ben10");
+                abilityKey = new KeyBinding("key.ben10.ability", InputMappings.Type.KEYSYM, GLFW.GLFW_KEY_G, "key.categories.ben10");
+                ClientRegistry.registerKeyBinding(transformKey);
+                ClientRegistry.registerKeyBinding(humanKey);
+                ClientRegistry.registerKeyBinding(abilityKey);
+            });
+        }
+        @Mod.EventBusSubscriber(modid = MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
+        public static class ClientTick {
+            @SubscribeEvent
+            public static void tick(TickEvent.ClientTickEvent event) {
+                if (event.phase != TickEvent.Phase.END || Minecraft.getInstance().player == null) return;
+                if (transformKey != null && transformKey.consumeClick()) CHANNEL.sendToServer(new TransformPacket(0));
+                if (humanKey != null && humanKey.consumeClick()) CHANNEL.sendToServer(new TransformPacket(1));
+                if (abilityKey != null && abilityKey.consumeClick()) CHANNEL.sendToServer(new TransformPacket(2));
+            }
+        }
+    }
+}
