@@ -1,0 +1,8 @@
+{
+  "loader": "forge:obj",
+  "model": "ben10:models/item/wildmutt.obj",
+  "flip-v": true,
+  "textures": {
+    "particle": "minecraft:item/stone"
+  }
+}
