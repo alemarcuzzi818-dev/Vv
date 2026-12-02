@@ -64,36 +64,32 @@ public class Ben10Mod {
     public static final RegistryObject<Item> RIPJAWS_FIGURE = ITEMS.register("ripjaws_figure", () -> new Item(new Item.Properties().tab(ItemGroup.TAB_DECORATIONS)));
     public static final RegistryObject<Item> UPGRADE_FIGURE = ITEMS.register("upgrade_figure", () -> new Item(new Item.Properties().tab(ItemGroup.TAB_DECORATIONS)));
     public static final RegistryObject<Item> GHOSTFREAK_FIGURE = ITEMS.register("ghostfreak_figure", () -> new Item(new Item.Properties().tab(ItemGroup.TAB_DECORATIONS)));
+    // Continuity order: Original Series, Alien Force, Ultimate Alien, Omniverse, then Reboot.
     public static final String[] ALIENS = {
+        // Original Series — classic 22 transformations
         "Heatblast", "Four Arms", "Diamondhead", "XLR8", "Wildmutt", "Grey Matter", "Stinkfly", "Ripjaws", "Upgrade", "Ghostfreak",
-        "Cannonbolt", "Wildvine", "Blitzwolfer", "Snare-oh", "Frankenstrike", "Upchuck", "Ditto", "Eye Guy", "Way Big", "Spitter", "Buzzshock", "Arctiguana", "Feedback",
-        "Swampfire", "Echo Echo", "Humungousaur", "Jetray", "Big Chill", "Chromastone", "Brainstorm", "Spidermonkey", "Goop", "Alien X", "Lodestar", "Rath", "Armadrillo", "Terraspin", "NRG", "Water Hazard", "Clockwork", "Ultimate Swampfire", "Ultimate Echo Echo", "Ultimate Humungousaur", "Ultimate Big Chill", "Ultimate Spidermonkey", "Ultimate Cannonbolt", "Ultimate Wildmutt", "Ultimate Way Big"
+        "Cannonbolt", "Wildvine", "Blitzwolfer", "Snare-oh", "Frankenstrike", "Upchuck", "Ditto", "Eye Guy", "Way Big", "Spitter", "Buzzshock", "Arctiguana",
+        // Alien Force
+        "Swampfire", "Echo Echo", "Humungousaur", "Jetray", "Chromastone", "Brainstorm", "Spidermonkey", "Big Chill", "Goop", "Alien X", "Murk Upchuck", "Nanomech", "Lodestar", "Rath",
+        // Ultimate Alien
+        "Water Hazard", "Terraspin", "NRG", "Ampfibian", "Armodrillo", "Fasttrack", "Clockwork", "Chamalien", "Eatle", "Juryrigg", "Shocksquatch",
+        // Omniverse
+        "Feedback", "Bloxx", "Gravattack", "Crashhopper", "Ball Weevil", "Walkatrout", "Pesky Dust", "Mole-Stache", "The Worst", "Kickin Hawk", "Astrodactyl", "Bullfrag", "Atomix", "Gutrot", "Toepick", "Whampire",
+        // Ultimate forms
+        "Ultimate Swampfire", "Ultimate Echo Echo", "Ultimate Humungousaur", "Ultimate Spidermonkey",
+        "Ultimate Big Chill", "Ultimate Wildmutt", "Ultimate Cannonbolt", "Ultimate Way Big",
+        "Ultimate Arctiguana", "Ultimate Grey Matter", "Ultimate Rath", "Ultimate Gravattack",
+        // Reboot forms
+        "Overflow", "Slapback", "Shock Rock", "Gax"
     };
     private static int unlockedAlienCount(PlayerEntity player) {
-        if (player.experienceLevel >= 40) return ALIENS.length;
-        if (player.experienceLevel >= 20) return 23;
-        return 10;
-    }
-
-    public Ben10Mod() {
-        IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
-        ITEMS.register(bus);
-        CHANNEL.registerMessage(0, TransformPacket.class, TransformPacket::encode, TransformPacket::decode, TransformPacket::handle);
-        CHANNEL.registerMessage(1, MorphSyncPacket.class, MorphSyncPacket::encode, MorphSyncPacket::decode, MorphSyncPacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
-        MinecraftForge.EVENT_BUS.register(new ServerEvents());
-        bus.addListener(ClientHooks::setup);
-    }
-
-    public static class OmnitrixItem extends Item {
-        public OmnitrixItem(Properties properties) { super(properties); }
-        @Override
-        public ActionResult<ItemStack> use(World world, PlayerEntity player, Hand hand) {
-            if (!world.isClientSide && player instanceof ServerPlayerEntity) {
-                if (player.isShiftKeyDown()) setHuman((ServerPlayerEntity) player);
-                else transformNext((ServerPlayerEntity) player);
-            }
-            return ActionResult.sidedSuccess(player.getItemInHand(hand), world.isClientSide);
-        }
+        int level = player.experienceLevel;
+        if (level >= 50) return ALIENS.length; // full collection
+        if (level >= 40) return 63;           // Omniverse + Ultimate/reboot later unlocks
+        if (level >= 30) return 47;           // Omniverse
+        if (level >= 20) return 36;           // Alien Force
+        if (level >= 10) return 22;           // remaining classic
+        return 10;                            // starter ten
     }
 
     public static void transformNext(ServerPlayerEntity player) {
