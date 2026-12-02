@@ -24,6 +24,23 @@ Guía para construir modelos 3D estilo Minecraft que conserven las siluetas, ana
 ### Reboot
 - Referencia oficial de Cartoon Network: [Meet the Aliens](https://www.youtube.com/watch?v=rDBO0D2tvu0)
 
+## Estructura del catálogo incluido
+
+La lista del mod usa 78 entradas y separa las etapas para evitar mezclar diseños de distintas continuidades:
+
+| Etapa | Formas incluidas |
+|---|---:|
+| Serie clásica | 22 |
+| Alien Force | 14 |
+| Ultimate Alien: nuevas formas base | 11 |
+| Formas Ultimate principales | 8 |
+| Omniverse: nuevas formas base | 16 |
+| Ultimate de Albedo vistas en Omniverse | 3 |
+| Reboot | 4 |
+| **Total** | **78** |
+
+Las tres formas Ultimate de Albedo se catalogan aparte de las ocho formas Ultimate principales. La documentación de transformaciones de Omniverse enumera las formas base de esa serie y sus entradas especiales del Ultimatrix; la categoría Ultimate distingue las ocho formas conocidas y las variantes de Albedo. [Omniverse Transformations](https://ben10.fandom.com/wiki/Category:Omniverse_Transformations) · [Ultimate Forms](https://ben10.fandom.com/wiki/Category:Ultimate_Forms)
+
 ## Criterio de modelado
 
 1. No reutilizar un único cuerpo simplemente recoloreado.
