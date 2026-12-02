@@ -1,18 +1,25 @@
-# Ben 10 Ultimate Omnitrix — Forge 1.16.5
+# BEN 10 ULTIMATE OMNITRIX — Forge 1.16.5
 
-Proyecto para Minecraft Java Edition 1.16.5 con Forge 36.2.42 y Java 8.
+**Minecraft Java 1.16.5 · Forge 36.2.42 · Java 8**
 
 ## Controles
-- **X**: cambiar a la siguiente forma alienígena.
-- **B**: volver a la forma humana.
-- **G**: activar la habilidad de la forma actual.
-- Clic derecho con el Omnitrix: transformar. Agachado + clic derecho: volver a humano.
+- **X**: siguiente alienígena.
+- **B**: volver a humano.
+- **G**: habilidad especial.
+- Clic derecho con Omnitrix: transformar; agachado + clic derecho: humano.
 
-## Formas incluidas
-Heatblast, Four Arms, Diamondhead, XLR8, Wildmutt, Grey Matter, Stinkfly, Ripjaws, Upgrade y Ghostfreak.
+## Progresión
+- **Prototipo**: 10 aliens iniciales.
+- **Calibrado**: 23 aliens al alcanzar nivel 20.
+- **Supremo**: 40 formas al alcanzar nivel 40.
 
-## Compilación
-El workflow de GitHub Actions compila con Gradle 6.9.4 y Java 8. El JAR reobfuscado se genera en `build/libs/`.
+La lista incluye Heatblast, Four Arms, Diamondhead, XLR8, Wildmutt, Grey Matter, Stinkfly, Ripjaws, Upgrade, Ghostfreak y 30 formas adicionales desbloqueables.
 
-## Alcance de esta primera versión
-Incluye transformación, efectos de estado y habilidades básicas con el modelo estándar del jugador. Todavía no incluye modelos 3D personalizados, animaciones propias, voces, misiones ni jefes.
+## Modelos 3D incluidos
+El mod incorpora diez figuras coleccionables 3D originales en formato OBJ: Heatblast, Four Arms, Diamondhead, XLR8, Wildmutt, Grey Matter, Stinkfly, Ripjaws, Upgrade y Ghostfreak. Se encuentran en el inventario creativo, pestaña Decoraciones.
+
+**Importante sobre el aspecto del jugador:** esta entrega usa los efectos y habilidades de cada forma sobre el modelo estándar del jugador. Las figuras OBJ son modelos 3D de inventario; todavía no son modelos de transformación equipados sobre el cuerpo del jugador. Tampoco incluye aún misiones, jefes, voces ni animaciones personalizadas.
+
+## Compilar
+Usa Java 8 y Gradle 6.9.4: `gradle --no-daemon clean build`.
+El artefacto se publica como `BEN10_ULTIMATE_OMNITRIX-1.0.0.jar` en GitHub Actions cuando la compilación termina correctamente.
