@@ -41,8 +41,8 @@ public final class AlienMorphRenderer {
 
         event.setCanceled(true);
         float partial = event.getPartialTicks();
-        float limbSwing = player.walkAnimation.position(partial);
-        float limbAmount = player.walkAnimation.speed(partial);
+        float limbSwing = player.animationPosition;
+        float limbAmount = player.animationSpeed;
         AlienModel model = new AlienModel(form);
         model.prepareMobModel(player, limbSwing, limbAmount, partial);
         model.setupAnim(player, limbSwing, limbAmount, player.tickCount + partial, player.yHeadRot - player.yBodyRot, player.getXRot());
@@ -142,7 +142,7 @@ public final class AlienMorphRenderer {
 
         private static void add(ModelRenderer parent, float x, float y, float z,
                                 int width, int height, int depth, int u, int v) {
-            ModelRenderer part = new ModelRenderer(64, 64, u, v);
+            ModelRenderer part = new ModelRenderer(this, u, v);
             part.setPos(x, y, z);
             part.addBox(0, 0, 0, width, height, depth);
             parent.addChild(part);
