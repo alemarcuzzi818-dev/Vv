@@ -70,7 +70,7 @@ public final class AlienMorphRenderer {
         float pulse = player.tickCount < 12
                 ? 1.0F + (float)Math.sin((player.tickCount + partial) * Math.PI / 12.0D) * 0.07F
                 : 1.0F;
-        stack.scale(pulse, pulse, pulse);
+        stack.scale(model.sizeScale * pulse, model.sizeScale * pulse, model.sizeScale * pulse);
         if (player.tickCount < 12) {
             stack.mulPose(Vector3f.YP.rotationDegrees((12.0F - player.tickCount - partial) * 2.0F));
         }
@@ -91,6 +91,7 @@ public final class AlienMorphRenderer {
 
     private static final class AlienModel extends BipedModel<PlayerEntity> {
         final float red, green, blue;
+        final float sizeScale;
         private final List<Accent> accents = new ArrayList<>();
         private ModelRenderer leftWing;
         private ModelRenderer rightWing;
@@ -103,6 +104,8 @@ public final class AlienMorphRenderer {
             red = ((color >> 16) & 255) / 255.0F;
             green = ((color >> 8) & 255) / 255.0F;
             blue = (color & 255) / 255.0F;
+            sizeScale = getSizeScale(form);
+            buildBase(form);
             int dark = (int)(((color >> 16) & 255) * 0.24F) << 16
                     | (int)(((color >> 8) & 255) * 0.24F) << 8
                     | (int)((color & 255) * 0.24F);
@@ -535,6 +538,132 @@ public final class AlienMorphRenderer {
                     ((dark >> 16) & 255) / 255.0F,
                     ((dark >> 8) & 255) / 255.0F,
                     (dark & 255) / 255.0F);
+        }
+
+        private float getSizeScale(int form) {
+            if (form == 5 || form == 33 || form == 72 || form == 76) return 0.72F;
+            if (form == 18 || form == 70) return 1.45F;
+            if (form == 24 || form == 65 || form == 49 || form == 74) return 1.18F;
+            if (form == 31 || form == 59 || form == 67) return 1.10F;
+            return 1.0F;
+        }
+
+        /**
+         * Replace the vanilla Steve cuboids with species-specific body proportions.
+         * The normal BipedModel animation still drives these custom parts.
+         */
+        private void buildBase(int form) {
+            float hw = 8, hh = 8, hd = 8;
+            float bw = 8, bh = 12, bd = 4;
+            float aw = 4, ah = 12, ad = 4;
+            float lw = 4, lh = 12, ld = 4;
+            switch (form) {
+                case 1: bw = 12; bd = 6; aw = 5; ah = 12; lw = 5; break;
+                case 2: hw = 7; hh = 9; hd = 7; bw = 8; bh = 13; bd = 4; break;
+                case 3: hw = 7; hh = 8; hd = 6; bw = 6; bh = 13; bd = 3; aw = 3; ah = 11; lw = 3; lh = 14; break;
+                case 4: hw = 9; hh = 7; hd = 8; bw = 10; bh = 10; bd = 5; aw = 5; ah = 10; lw = 5; lh = 10; break;
+                case 5: hw = 9; hh = 9; hd = 8; bw = 5; bh = 8; bd = 4; aw = 2; ah = 6; lw = 3; lh = 7; break;
+                case 6: hw = 7; hh = 7; hd = 7; bw = 6; bh = 13; bd = 4; aw = 3; ah = 10; lw = 3; lh = 10; break;
+                case 7: hw = 9; hh = 7; hd = 8; bw = 8; bh = 12; bd = 5; aw = 5; break;
+                case 8: hw = 7; hh = 8; hd = 6; bw = 8; bh = 13; bd = 4; aw = 5; break;
+                case 9: hw = 7; hh = 9; hd = 6; bw = 6; bh = 13; bd = 3; aw = 3; lw = 3; break;
+                case 10: bw = 10; bh = 11; bd = 7; hw = 8; hh = 7; hd = 7; aw = 4; ah = 10; lw = 5; break;
+                case 11: bw = 7; bh = 13; bd = 4; hw = 7; hh = 8; hd = 7; aw = 3; ah = 12; break;
+                case 12: hw = 9; hh = 7; hd = 8; bw = 9; bh = 11; bd = 5; aw = 5; ah = 11; break;
+                case 13: hw = 8; hh = 9; hd = 6; bw = 7; bh = 13; bd = 3; aw = 3; lw = 3; break;
+                case 14: bw = 10; bh = 13; bd = 6; aw = 6; ah = 12; lw = 5; break;
+                case 15: hw = 9; hh = 8; hd = 8; bw = 9; bh = 11; bd = 6; aw = 4; ah = 10; break;
+                case 16: hw = 7; hh = 8; hd = 7; bw = 7; bh = 11; bd = 4; break;
+                case 17: hw = 9; hh = 8; hd = 8; bw = 9; bh = 13; bd = 5; break;
+                case 18: hw = 10; hh = 10; hd = 8; bw = 13; bh = 15; bd = 7; aw = 6; ah = 14; lw = 6; lh = 14; break;
+                case 19: hw = 10; hh = 7; hd = 8; bw = 10; bh = 11; bd = 6; aw = 5; break;
+                case 20: hw = 7; hh = 7; hd = 7; bw = 7; bh = 10; bd = 4; aw = 3; ah = 9; lw = 3; lh = 9; break;
+                case 21: hw = 8; hh = 7; hd = 8; bw = 8; bh = 12; bd = 5; break;
+                case 22: bw = 9; bh = 13; bd = 5; hw = 8; hh = 8; hd = 7; aw = 4; break;
+                case 23: hw = 8; hh = 8; hd = 8; bw = 7; bh = 12; bd = 4; break;
+                case 24: hw = 9; hh = 8; hd = 8; bw = 11; bh = 14; bd = 6; aw = 6; ah = 13; lw = 6; lh = 14; break;
+                case 25: hw = 8; hh = 8; hd = 7; bw = 7; bh = 12; bd = 4; aw = 4; lw = 3; lh = 13; break;
+                case 26: hw = 8; hh = 8; hd = 7; bw = 8; bh = 13; bd = 5; break;
+                case 27: hw = 10; hh = 8; hd = 9; bw = 8; bh = 12; bd = 5; aw = 3; break;
+                case 28: hw = 8; hh = 8; hd = 7; bw = 7; bh = 12; bd = 4; aw = 3; ah = 10; break;
+                case 29: hw = 7; hh = 9; hd = 7; bw = 6; bh = 13; bd = 4; aw = 3; ah = 12; break;
+                case 30: hw = 7; hh = 7; hd = 7; bw = 8; bh = 10; bd = 6; aw = 4; break;
+                case 31: hw = 8; hh = 9; hd = 7; bw = 9; bh = 13; bd = 5; aw = 4; ah = 13; break;
+                case 32: hw = 9; hh = 8; hd = 8; bw = 9; bh = 11; bd = 6; break;
+                case 33: hw = 6; hh = 6; hd = 6; bw = 5; bh = 8; bd = 3; aw = 2; ah = 6; lw = 2; lh = 7; break;
+                case 34: hw = 8; hh = 8; hd = 8; bw = 9; bh = 12; bd = 5; aw = 5; break;
+                case 35: hw = 8; hh = 8; hd = 7; bw = 9; bh = 13; bd = 5; aw = 5; ah = 12; lw = 5; break;
+                case 36: bw = 10; bh = 12; bd = 6; aw = 5; ah = 12; break;
+                case 37: bw = 11; bh = 11; bd = 7; hw = 8; hh = 7; hd = 7; aw = 5; ah = 10; break;
+                case 38: hw = 8; hh = 8; hd = 7; bw = 10; bh = 13; bd = 6; aw = 5; break;
+                case 39: hw = 8; hh = 8; hd = 8; bw = 7; bh = 12; bd = 4; aw = 3; break;
+                case 40: bw = 11; bh = 13; bd = 7; aw = 6; ah = 12; lw = 5; break;
+                case 41: hw = 8; hh = 8; hd = 7; bw = 7; bh = 13; bd = 4; aw = 4; lw = 4; lh = 14; break;
+                case 42: hw = 9; hh = 9; hd = 8; bw = 9; bh = 13; bd = 5; aw = 4; break;
+                case 43: hw = 8; hh = 7; hd = 8; bw = 7; bh = 12; bd = 4; break;
+                case 44: hw = 9; hh = 8; hd = 8; bw = 10; bh = 12; bd = 6; aw = 5; break;
+                case 45: hw = 8; hh = 8; hd = 7; bw = 7; bh = 10; bd = 4; aw = 4; ah = 9; lw = 3; lh = 9; break;
+                case 46: hw = 9; hh = 9; hd = 8; bw = 11; bh = 13; bd = 6; aw = 6; break;
+                case 47: hw = 8; hh = 8; hd = 8; bw = 8; bh = 13; bd = 5; aw = 4; break;
+                case 48: bw = 10; bh = 12; bd = 6; aw = 5; break;
+                case 49: hw = 9; hh = 9; hd = 8; bw = 12; bh = 14; bd = 7; aw = 5; break;
+                case 50: hw = 8; hh = 7; hd = 7; bw = 7; bh = 11; bd = 4; lw = 4; lh = 15; break;
+                case 51: hw = 7; hh = 7; hd = 7; bw = 11; bh = 11; bd = 8; aw = 5; break;
+                case 52: hw = 9; hh = 7; hd = 8; bw = 8; bh = 12; bd = 5; aw = 4; break;
+                case 53: hw = 7; hh = 7; hd = 7; bw = 6; bh = 10; bd = 4; aw = 3; lw = 3; break;
+                case 54: hw = 9; hh = 8; hd = 8; bw = 8; bh = 11; bd = 5; break;
+                case 55: bw = 11; bh = 14; bd = 7; hw = 8; hh = 8; hd = 8; aw = 5; break;
+                case 56: hw = 8; hh = 8; hd = 7; bw = 8; bh = 12; bd = 4; lw = 4; lh = 13; break;
+                case 57: hw = 8; hh = 8; hd = 7; bw = 7; bh = 12; bd = 4; aw = 4; break;
+                case 58: hw = 8; hh = 7; hd = 8; bw = 9; bh = 12; bd = 5; lw = 5; lh = 13; break;
+                case 59: hw = 8; hh = 8; hd = 7; bw = 12; bh = 14; bd = 7; aw = 5; break;
+                case 60: hw = 8; hh = 8; hd = 8; bw = 9; bh = 13; bd = 6; break;
+                case 61: hw = 9; hh = 9; hd = 8; bw = 10; bh = 13; bd = 6; break;
+                case 62: hw = 8; hh = 8; hd = 8; bw = 7; bh = 13; bd = 4; aw = 4; break;
+                case 63: bw = 10; bh = 14; bd = 6; hw = 9; hh = 9; hd = 8; aw = 5; break;
+                case 64: hw = 9; hh = 9; hd = 8; bw = 10; bh = 12; bd = 5; break;
+                case 65: hw = 10; hh = 9; hd = 9; bw = 13; bh = 15; bd = 7; aw = 6; ah = 14; lw = 6; lh = 14; break;
+                case 66: hw = 8; hh = 8; hd = 8; bw = 8; bh = 12; bd = 5; aw = 4; break;
+                case 67: bw = 7; bh = 13; bd = 4; aw = 3; break;
+                case 68: hw = 9; hh = 7; hd = 9; bw = 10; bh = 11; bd = 6; aw = 5; break;
+                case 69: bw = 12; bh = 12; bd = 8; hw = 8; hh = 7; hd = 8; aw = 5; break;
+                case 70: hw = 11; hh = 10; hd = 9; bw = 14; bh = 16; bd = 8; aw = 7; ah = 15; lw = 7; lh = 15; break;
+                case 71: hw = 8; hh = 8; hd = 8; bw = 9; bh = 13; bd = 6; break;
+                case 72: hw = 10; hh = 10; hd = 9; bw = 5; bh = 8; bd = 4; aw = 2; ah = 6; lw = 3; lh = 7; break;
+                case 73: hw = 9; hh = 8; hd = 8; bw = 10; bh = 13; bd = 6; aw = 5; break;
+                case 74: bw = 13; bh = 14; bd = 8; hw = 10; hh = 9; hd = 9; aw = 6; break;
+                case 75: bw = 9; bh = 12; bd = 6; aw = 5; break;
+                case 76: bw = 8; bh = 13; bd = 5; aw = 4; ah = 11; break;
+                case 77: bw = 10; bh = 13; bd = 6; hw = 9; hh = 8; hd = 8; aw = 5; break;
+                case 78: hw = 10; hh = 9; hd = 9; bw = 8; bh = 12; bd = 5; aw = 4; break;
+            }
+
+            head = new ModelRenderer(this, 0, 0);
+            head.setPos(0, 0, 0);
+            head.addBox(-hw / 2.0F, -hh, -hd / 2.0F, hw, hh, hd);
+            hat = new ModelRenderer(this, 0, 0);
+            hat.setPos(0, 0, 0);
+            hat.visible = false;
+
+            body = new ModelRenderer(this, 16, 16);
+            body.setPos(0, 0, 0);
+            body.addBox(-bw / 2.0F, 0, -bd / 2.0F, bw, bh, bd);
+
+            rightArm = new ModelRenderer(this, 40, 16);
+            rightArm.setPos(-bw / 2.0F - aw / 2.0F + 0.5F, 2, 0);
+            rightArm.addBox(-aw / 2.0F, -2, -ad / 2.0F, aw, ah, ad);
+
+            leftArm = new ModelRenderer(this, 32, 48);
+            leftArm.setPos(bw / 2.0F + aw / 2.0F - 0.5F, 2, 0);
+            leftArm.addBox(-aw / 2.0F, -2, -ad / 2.0F, aw, ah, ad);
+
+            rightLeg = new ModelRenderer(this, 0, 16);
+            rightLeg.setPos(-bw * 0.25F, bh, 0);
+            rightLeg.addBox(-lw / 2.0F, 0, -ld / 2.0F, lw, lh, ld);
+
+            leftLeg = new ModelRenderer(this, 16, 48);
+            leftLeg.setPos(bw * 0.25F, bh, 0);
+            leftLeg.addBox(-lw / 2.0F, 0, -ld / 2.0F, lw, lh, ld);
         }
 
         private ModelRenderer add(ModelRenderer parent, float x, float y, float z,
