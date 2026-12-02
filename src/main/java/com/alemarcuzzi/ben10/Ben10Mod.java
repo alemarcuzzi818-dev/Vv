@@ -25,7 +25,7 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.minecraftforge.fml.RegistryObject;
 import net.minecraftforge.fml.network.NetworkRegistry;
 import net.minecraftforge.fml.network.simple.SimpleChannel;
 import net.minecraftforge.fml.network.NetworkEvent;
@@ -64,6 +64,15 @@ public class Ben10Mod {
     public static final RegistryObject<Item> RIPJAWS_FIGURE = ITEMS.register("ripjaws_figure", () -> new Item(new Item.Properties().tab(ItemGroup.TAB_DECORATIONS)));
     public static final RegistryObject<Item> UPGRADE_FIGURE = ITEMS.register("upgrade_figure", () -> new Item(new Item.Properties().tab(ItemGroup.TAB_DECORATIONS)));
     public static final RegistryObject<Item> GHOSTFREAK_FIGURE = ITEMS.register("ghostfreak_figure", () -> new Item(new Item.Properties().tab(ItemGroup.TAB_DECORATIONS)));
+    public Ben10Mod() {
+        IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
+        ITEMS.register(modBus);
+        modBus.addListener(ClientHooks::setup);
+        CHANNEL.registerMessage(0, MorphSyncPacket.class, MorphSyncPacket::encode, MorphSyncPacket::decode, MorphSyncPacket::handle);
+        CHANNEL.registerMessage(1, TransformPacket.class, TransformPacket::encode, TransformPacket::decode, TransformPacket::handle);
+        MinecraftForge.EVENT_BUS.register(new ServerEvents());
+    }
+
     // Continuity order: Original Series, Alien Force, Ultimate Alien, Omniverse, then Reboot.
     public static final String[] ALIENS = {
         // Original Series — classic 22 transformations
