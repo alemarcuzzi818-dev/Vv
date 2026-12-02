@@ -64,7 +64,7 @@ public class Ben10Mod {
     public static final String[] ALIENS = {
         "Heatblast", "Four Arms", "Diamondhead", "XLR8", "Wildmutt", "Grey Matter", "Stinkfly", "Ripjaws", "Upgrade", "Ghostfreak",
         "Cannonbolt", "Wildvine", "Blitzwolfer", "Snare-oh", "Frankenstrike", "Upchuck", "Ditto", "Eye Guy", "Way Big", "Spitter", "Buzzshock", "Arctiguana", "Feedback",
-        "Swampfire", "Echo Echo", "Humungousaur", "Jetray", "Big Chill", "Chromastone", "Brainstorm", "Spidermonkey", "Goop", "Alien X", "Lodestar", "Rath", "Armadrillo", "Terraspin", "NRG", "Water Hazard", "Clockwork"
+        "Swampfire", "Echo Echo", "Humungousaur", "Jetray", "Big Chill", "Chromastone", "Brainstorm", "Spidermonkey", "Goop", "Alien X", "Lodestar", "Rath", "Armadrillo", "Terraspin", "NRG", "Water Hazard", "Clockwork", "Ultimate Swampfire", "Ultimate Echo Echo", "Ultimate Humungousaur", "Ultimate Big Chill", "Ultimate Spidermonkey", "Ultimate Cannonbolt", "Ultimate Wildmutt", "Ultimate Way Big"
     };
     private static int unlockedAlienCount(PlayerEntity player) {
         if (player.experienceLevel >= 40) return ALIENS.length;
@@ -137,6 +137,7 @@ public class Ben10Mod {
                 if (safe == 20 || safe == 21 || safe == 29 || safe == 39) player.addEffect(new EffectInstance(Effects.MOVEMENT_SPEED, 20 * 60, 1));
                 if (safe == 22 || safe == 25 || safe == 33 || safe == 35) player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 20 * 60, 1));
                 if (safe == 26 || safe == 34 || safe == 38) player.addEffect(new EffectInstance(Effects.WATER_BREATHING, 20 * 60, 0));
+                if (safe >= 40) { player.addEffect(new EffectInstance(Effects.DAMAGE_BOOST, 20 * 60, 2)); player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 20 * 60, 1)); }
                 break;
         }
         String tier = safe < 10 ? "PROTOTIPO" : safe < 23 ? "CALIBRADO" : "SUPREMO";
