@@ -40,6 +40,9 @@ import net.minecraftforge.eventbus.api.EventPriority;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.function.Supplier;
+import java.util.UUID;
+import java.util.Optional;
+import net.minecraftforge.fml.network.NetworkDirection;
 
 @Mod(Ben10Mod.MODID)
 public class Ben10Mod {
@@ -75,7 +78,7 @@ public class Ben10Mod {
     public Ben10Mod() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ITEMS.register(bus);
-        CHANNEL.registerMessage(0, TransformPacket.class, TransformPacket::encode, TransformPacket::decode, TransformPacket::handle);
+        CHANNEL.registerMessage(0, TransformPacket.class, TransformPacket::encode, TransformPacket::decode, TransformPacket::handle);\n        CHANNEL.registerMessage(1, MorphSyncPacket.class, MorphSyncPacket::encode, MorphSyncPacket::decode, MorphSyncPacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         MinecraftForge.EVENT_BUS.register(new ServerEvents());
         bus.addListener(ClientHooks::setup);
     }
@@ -186,6 +189,25 @@ public class Ben10Mod {
             if (form == 2) player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 160, 2));
         }
         player.level.playSound(null, player.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundCategory.PLAYERS, 1.0F, 0.7F + player.getRandom().nextFloat() * 0.5F);
+    }
+
+    public static class MorphSyncPacket {
+        private final UUID playerId;
+        private final int form;
+        public MorphSyncPacket(UUID playerId, int form) { this.playerId = playerId; this.form = form; }
+        public static void encode(MorphSyncPacket msg, net.minecraft.network.PacketBuffer buf) {
+            buf.writeUUID(msg.playerId);
+            buf.writeVarInt(msg.form);
+        }
+        public static MorphSyncPacket decode(net.minecraft.network.PacketBuffer buf) {
+            return new MorphSyncPacket(buf.readUUID(), buf.readVarInt());
+        }
+        public static void handle(MorphSyncPacket msg, Supplier<NetworkEvent.Context> ctx) {
+            NetworkEvent.Context context = ctx.get();
+            context.enqueueWork(() -> DistExecutor.unsafeRunWhenOn(Dist.CLIENT,
+                    () -> () -> AlienMorphRenderer.setForm(msg.playerId, msg.form)));
+            context.setPacketHandled(true);
+        }
     }
 
     public static class TransformPacket {
