@@ -1,1 +1,18 @@
-{"item.ben10.omnitrix":"Omnitrix","itemGroup.ben10":"Ben 10"}
+{
+  "item.ben10.omnitrix": "Omnitrix",
+  "itemGroup.ben10": "Ben 10",
+  "item.ben10.heatblast_figure": "Figura 3D: Heatblast",
+  "item.ben10.four_arms_figure": "Figura 3D: Cuatro Brazos",
+  "item.ben10.diamondhead_figure": "Figura 3D: Diamante",
+  "item.ben10.xlr8_figure": "Figura 3D: XLR8",
+  "item.ben10.wildmutt_figure": "Figura 3D: Bestia",
+  "item.ben10.grey_matter_figure": "Figura 3D: Materia Gris",
+  "item.ben10.stinkfly_figure": "Figura 3D: Insectoide",
+  "item.ben10.ripjaws_figure": "Figura 3D: Acuático",
+  "item.ben10.upgrade_figure": "Figura 3D: Upgrade",
+  "item.ben10.ghostfreak_figure": "Figura 3D: Fantasmático",
+  "key.categories.ben10": "Ben 10",
+  "key.ben10.transform": "Cambiar alienígena (X)",
+  "key.ben10.human": "Volver a humano (B)",
+  "key.ben10.ability": "Habilidad (G)"
+}
