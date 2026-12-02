@@ -97,8 +97,11 @@ public class Ben10Mod {
         int unlocked = unlockedAlienCount(player);
         if (current + 1 >= unlocked) current = -1;
         setForm(player, current + 1);
-        if (unlocked == 10) player.displayClientMessage(new net.minecraft.util.text.StringTextComponent("§eCalibrado: alcanza nivel 20 para desbloquear 23 aliens."), true);
-        else if (unlocked == 23) player.displayClientMessage(new net.minecraft.util.text.StringTextComponent("§bSupremo: alcanza nivel 40 para desbloquear 40 formas."), true);
+        if (unlocked == 10) player.displayClientMessage(new net.minecraft.util.text.StringTextComponent("§ePrototipo: nivel 10 para desbloquear los 22 aliens clásicos."), true);
+        else if (unlocked == 22) player.displayClientMessage(new net.minecraft.util.text.StringTextComponent("§aClásico completo: nivel 20 para desbloquear Alien Force."), true);
+        else if (unlocked == 36) player.displayClientMessage(new net.minecraft.util.text.StringTextComponent("§bAlien Force: nivel 30 para desbloquear Ultimate Alien."), true);
+        else if (unlocked == 47) player.displayClientMessage(new net.minecraft.util.text.StringTextComponent("§dUltimate Alien: nivel 40 para desbloquear Omniverse."), true);
+        else if (unlocked == 63) player.displayClientMessage(new net.minecraft.util.text.StringTextComponent("§6Omniverse: nivel 50 para desbloquear Ultimate y Reboot."), true);
     }
 
     public static void setHuman(ServerPlayerEntity player) {
