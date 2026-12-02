@@ -78,7 +78,8 @@ public class Ben10Mod {
     public Ben10Mod() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         ITEMS.register(bus);
-        CHANNEL.registerMessage(0, TransformPacket.class, TransformPacket::encode, TransformPacket::decode, TransformPacket::handle);\n        CHANNEL.registerMessage(1, MorphSyncPacket.class, MorphSyncPacket::encode, MorphSyncPacket::decode, MorphSyncPacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(0, TransformPacket.class, TransformPacket::encode, TransformPacket::decode, TransformPacket::handle);
+        CHANNEL.registerMessage(1, MorphSyncPacket.class, MorphSyncPacket::encode, MorphSyncPacket::decode, MorphSyncPacket::handle, Optional.of(NetworkDirection.PLAY_TO_CLIENT));
         MinecraftForge.EVENT_BUS.register(new ServerEvents());
         bus.addListener(ClientHooks::setup);
     }
@@ -107,6 +108,7 @@ public class Ben10Mod {
     public static void setHuman(ServerPlayerEntity player) {
         clearFormEffects(player);
         player.getPersistentData().putInt("ben10_form", -1);
+        CHANNEL.send(PacketDistributor.ALL.noArg(), new MorphSyncPacket(player.getUUID(), -1));
         player.displayClientMessage(new net.minecraft.util.text.StringTextComponent("§7Omnitrix: forma humana"), true);
         player.level.playSound(null, player.blockPosition(), SoundEvents.UI_BUTTON_CLICK, SoundCategory.PLAYERS, 0.7F, 0.8F);
     }
@@ -120,6 +122,7 @@ public class Ben10Mod {
             return;
         }
         player.getPersistentData().putInt("ben10_form", safe);
+        CHANNEL.send(PacketDistributor.ALL.noArg(), new MorphSyncPacket(player.getUUID(), safe));
         switch (safe) {
             case 0: player.addEffect(new EffectInstance(Effects.FIRE_RESISTANCE, 20 * 60, 0)); player.addEffect(new EffectInstance(Effects.DAMAGE_BOOST, 20 * 60, 0)); break;
             case 1: player.addEffect(new EffectInstance(Effects.DAMAGE_BOOST, 20 * 60, 2)); player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 20 * 60, 0)); break;
