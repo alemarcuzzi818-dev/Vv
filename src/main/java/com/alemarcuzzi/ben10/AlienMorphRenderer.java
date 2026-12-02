@@ -682,7 +682,7 @@ public final class AlienMorphRenderer {
         }
 
         void renderAccents(MatrixStack stack, IRenderTypeBuffer buffers, int light) {
-            net.minecraft.client.renderer.vertex.IVertexBuilder builder = buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE));
+            com.mojang.blaze3d.vertex.IVertexBuilder builder = buffers.getBuffer(RenderType.entityCutoutNoCull(WHITE));
             for (Accent accent : accents) {
                 accent.part.render(stack, builder, light, OverlayTexture.NO_OVERLAY,
                         accent.r, accent.g, accent.b, 1.0F);
