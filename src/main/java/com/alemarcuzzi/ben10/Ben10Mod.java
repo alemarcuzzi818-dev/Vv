@@ -134,15 +134,41 @@ public class Ben10Mod {
             case 8: player.addEffect(new EffectInstance(Effects.DIG_SPEED, 20 * 60, 2)); player.addEffect(new EffectInstance(Effects.DAMAGE_BOOST, 20 * 60, 1)); break;
             case 9: player.addEffect(new EffectInstance(Effects.INVISIBILITY, 20 * 60, 0)); player.addEffect(new EffectInstance(Effects.NIGHT_VISION, 20 * 60, 0)); break;
             default:
-                if (safe == 10 || safe == 18 || safe == 19 || safe == 32) player.addEffect(new EffectInstance(Effects.DAMAGE_BOOST, 20 * 60, 2));
-                if (safe == 11 || safe == 23 || safe == 27 || safe == 36) player.addEffect(new EffectInstance(Effects.FIRE_RESISTANCE, 20 * 60, 0));
-                if (safe == 12 || safe == 14 || safe == 30) player.addEffect(new EffectInstance(Effects.JUMP, 20 * 60, 2));
-                if (safe == 13 || safe == 16 || safe == 24 || safe == 31) player.addEffect(new EffectInstance(Effects.MOVEMENT_SPEED, 20 * 60, 2));
-                if (safe == 17 || safe == 28 || safe == 37) player.addEffect(new EffectInstance(Effects.NIGHT_VISION, 20 * 60, 0));
-                if (safe == 20 || safe == 21 || safe == 29 || safe == 39) player.addEffect(new EffectInstance(Effects.MOVEMENT_SPEED, 20 * 60, 1));
-                if (safe == 22 || safe == 25 || safe == 33 || safe == 35) player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 20 * 60, 1));
-                if (safe == 26 || safe == 34 || safe == 38) player.addEffect(new EffectInstance(Effects.WATER_BREATHING, 20 * 60, 0));
-                if (safe >= 40) { player.addEffect(new EffectInstance(Effects.DAMAGE_BOOST, 20 * 60, 2)); player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 20 * 60, 1)); }
+                // Effects keyed by alien name so later continuity additions do not shift powers.
+                switch (ALIENS[safe]) {
+                    case "Cannonbolt": player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 1200, 1)); player.addEffect(new EffectInstance(Effects.MOVEMENT_SPEED, 1200, 0)); break;
+                    case "Wildvine": player.addEffect(new EffectInstance(Effects.SLOW_FALLING, 1200, 0)); player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 1200, 0)); break;
+                    case "Blitzwolfer": player.addEffect(new EffectInstance(Effects.NIGHT_VISION, 1200, 0)); player.addEffect(new EffectInstance(Effects.MOVEMENT_SPEED, 1200, 1)); break;
+                    case "Snare-oh": player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 1200, 1)); player.addEffect(new EffectInstance(Effects.JUMP, 1200, 1)); break;
+                    case "Frankenstrike": player.addEffect(new EffectInstance(Effects.DAMAGE_BOOST, 1200, 1)); player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 1200, 1)); break;
+                    case "Upchuck": case "Murk Upchuck": case "Eatle": player.addEffect(new EffectInstance(Effects.DAMAGE_BOOST, 1200, 1)); player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 1200, 0)); break;
+                    case "Ditto": case "Fasttrack": case "Feedback": player.addEffect(new EffectInstance(Effects.MOVEMENT_SPEED, 1200, 2)); break;
+                    case "Eye Guy": player.addEffect(new EffectInstance(Effects.NIGHT_VISION, 1200, 0)); break;
+                    case "Way Big": player.addEffect(new EffectInstance(Effects.DAMAGE_BOOST, 1200, 2)); player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 1200, 1)); break;
+                    case "Spitter": case "NRG": case "Atomix": case "Gutrot": player.addEffect(new EffectInstance(Effects.FIRE_RESISTANCE, 1200, 0)); break;
+                    case "Buzzshock": case "Crashhopper": player.addEffect(new EffectInstance(Effects.MOVEMENT_SPEED, 1200, 1)); player.addEffect(new EffectInstance(Effects.JUMP, 1200, 2)); break;
+                    case "Arctiguana": case "Chromastone": case "Lodestar": case "Bloxx": case "The Worst": case "Toepick": player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 1200, 1)); break;
+                    case "Swampfire": player.addEffect(new EffectInstance(Effects.FIRE_RESISTANCE, 1200, 0)); player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 1200, 0)); break;
+                    case "Echo Echo": case "Brainstorm": player.addEffect(new EffectInstance(Effects.JUMP, 1200, 1)); player.addEffect(new EffectInstance(Effects.DIG_SPEED, 1200, 1)); break;
+                    case "Humungousaur": case "Shocksquatch": case "Ultimate Humungousaur": player.addEffect(new EffectInstance(Effects.DAMAGE_BOOST, 1200, 2)); player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 1200, 1)); break;
+                    case "Jetray": case "Astrodactyl": case "Ultimate Big Chill": player.addEffect(new EffectInstance(Effects.SLOW_FALLING, 1200, 0)); player.addEffect(new EffectInstance(Effects.MOVEMENT_SPEED, 1200, 1)); break;
+                    case "Spidermonkey": case "Kickin Hawk": case "Ultimate Spidermonkey": player.addEffect(new EffectInstance(Effects.JUMP, 1200, 2)); player.addEffect(new EffectInstance(Effects.MOVEMENT_SPEED, 1200, 1)); break;
+                    case "Big Chill": case "Pesky Dust": case "Whampire": player.addEffect(new EffectInstance(Effects.INVISIBILITY, 1200, 0)); player.addEffect(new EffectInstance(Effects.SLOW_FALLING, 1200, 0)); break;
+                    case "Goop": case "Walkatrout": case "Water Hazard": case "Ampfibian": case "Overflow": player.addEffect(new EffectInstance(Effects.WATER_BREATHING, 1200, 0)); player.addEffect(new EffectInstance(Effects.DOLPHINS_GRACE, 1200, 0)); break;
+                    case "Armodrillo": case "Juryrigg": case "Mole-Stache": player.addEffect(new EffectInstance(Effects.DIG_SPEED, 1200, 2)); break;
+                    case "Terraspin": case "Gravattack": case "Ultimate Gravattack": player.addEffect(new EffectInstance(Effects.SLOW_FALLING, 1200, 0)); player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 1200, 1)); break;
+                    case "Chamalien": case "Ultimate Wildmutt": player.addEffect(new EffectInstance(Effects.INVISIBILITY, 1200, 0)); break;
+                    case "Clockwork": player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 1200, 1)); player.addEffect(new EffectInstance(Effects.NIGHT_VISION, 1200, 0)); break;
+                    case "Alien X": player.addEffect(new EffectInstance(Effects.DAMAGE_BOOST, 1200, 3)); player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 1200, 2)); break;
+                    case "Ultimate Swampfire": player.addEffect(new EffectInstance(Effects.FIRE_RESISTANCE, 1200, 0)); player.addEffect(new EffectInstance(Effects.DAMAGE_BOOST, 1200, 2)); break;
+                    case "Ultimate Echo Echo": player.addEffect(new EffectInstance(Effects.JUMP, 1200, 2)); player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 1200, 1)); break;
+                    case "Ultimate Cannonbolt": player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 1200, 2)); break;
+                    case "Ultimate Way Big": player.addEffect(new EffectInstance(Effects.DAMAGE_BOOST, 1200, 3)); player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 1200, 2)); break;
+                    case "Slapback": player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 1200, 1)); break;
+                    case "Shock Rock": player.addEffect(new EffectInstance(Effects.DAMAGE_BOOST, 1200, 1)); player.addEffect(new EffectInstance(Effects.MOVEMENT_SPEED, 1200, 1)); break;
+                    case "Gax": player.addEffect(new EffectInstance(Effects.WATER_BREATHING, 1200, 0)); player.addEffect(new EffectInstance(Effects.DAMAGE_BOOST, 1200, 1)); break;
+                    default: player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 1200, 0)); break;
+                }
                 break;
         }
         String tier = safe < 10 ? "PROTOTIPO" : safe < 22 ? "CLASICO" : safe < 36 ? "ALIEN FORCE" : safe < 47 ? "ULTIMATE ALIEN" : safe < 63 ? "OMNIVERSE" : "ULTIMATE / REBOOT";
