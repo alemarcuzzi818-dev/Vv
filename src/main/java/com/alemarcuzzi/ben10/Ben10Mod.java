@@ -67,7 +67,7 @@ public class Ben10Mod {
     public Ben10Mod() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         ITEMS.register(modBus);
-        DistExecutor.safeRunWhenOn(Dist.CLIENT, () -> () -> modBus.addListener(ClientHooks::setup));
+        DistExecutor.safeRunWhenOn(Dist.CLIENT, () -> ClientHooks::register);
         CHANNEL.registerMessage(0, MorphSyncPacket.class, MorphSyncPacket::encode, MorphSyncPacket::decode, MorphSyncPacket::handle);
         CHANNEL.registerMessage(1, TransformPacket.class, TransformPacket::encode, TransformPacket::decode, TransformPacket::handle);
         MinecraftForge.EVENT_BUS.register(new ServerEvents());
@@ -276,6 +276,9 @@ public class Ben10Mod {
 
     @OnlyIn(Dist.CLIENT)
     public static class ClientHooks {
+        public static void register() {
+            FMLJavaModLoadingContext.get().getModEventBus().addListener(ClientHooks::setup);
+        }
         private static KeyBinding transformKey;
         private static KeyBinding humanKey;
         private static KeyBinding abilityKey;
