@@ -51,6 +51,16 @@ public class Ben10Mod {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MODID);
     public static final RegistryObject<Item> OMNITRIX = ITEMS.register("omnitrix",
             () -> new OmnitrixItem(new Item.Properties().stacksTo(1).tab(ItemGroup.TAB_TOOLS)));
+    public static final RegistryObject<Item> HEATBLAST_FIGURE = ITEMS.register("heatblast_figure", () -> new Item(new Item.Properties().tab(ItemGroup.TAB_DECORATIONS)));
+    public static final RegistryObject<Item> FOUR_ARMS_FIGURE = ITEMS.register("four_arms_figure", () -> new Item(new Item.Properties().tab(ItemGroup.TAB_DECORATIONS)));
+    public static final RegistryObject<Item> DIAMONDHEAD_FIGURE = ITEMS.register("diamondhead_figure", () -> new Item(new Item.Properties().tab(ItemGroup.TAB_DECORATIONS)));
+    public static final RegistryObject<Item> XLR8_FIGURE = ITEMS.register("xlr8_figure", () -> new Item(new Item.Properties().tab(ItemGroup.TAB_DECORATIONS)));
+    public static final RegistryObject<Item> WILDMUTT_FIGURE = ITEMS.register("wildmutt_figure", () -> new Item(new Item.Properties().tab(ItemGroup.TAB_DECORATIONS)));
+    public static final RegistryObject<Item> GREY_MATTER_FIGURE = ITEMS.register("grey_matter_figure", () -> new Item(new Item.Properties().tab(ItemGroup.TAB_DECORATIONS)));
+    public static final RegistryObject<Item> STINKFLY_FIGURE = ITEMS.register("stinkfly_figure", () -> new Item(new Item.Properties().tab(ItemGroup.TAB_DECORATIONS)));
+    public static final RegistryObject<Item> RIPJAWS_FIGURE = ITEMS.register("ripjaws_figure", () -> new Item(new Item.Properties().tab(ItemGroup.TAB_DECORATIONS)));
+    public static final RegistryObject<Item> UPGRADE_FIGURE = ITEMS.register("upgrade_figure", () -> new Item(new Item.Properties().tab(ItemGroup.TAB_DECORATIONS)));
+    public static final RegistryObject<Item> GHOSTFREAK_FIGURE = ITEMS.register("ghostfreak_figure", () -> new Item(new Item.Properties().tab(ItemGroup.TAB_DECORATIONS)));
     public static final String[] ALIENS = {
         "Heatblast", "Four Arms", "Diamondhead", "XLR8", "Wildmutt", "Grey Matter", "Stinkfly", "Ripjaws", "Upgrade", "Ghostfreak",
         "Cannonbolt", "Wildvine", "Blitzwolfer", "Snare-oh", "Frankenstrike", "Upchuck", "Ditto", "Eye Guy", "Way Big", "Spitter", "Buzzshock", "Arctiguana", "Feedback",
