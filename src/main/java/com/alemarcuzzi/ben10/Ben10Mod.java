@@ -146,7 +146,7 @@ public class Ben10Mod {
                 if (safe >= 40) { player.addEffect(new EffectInstance(Effects.DAMAGE_BOOST, 20 * 60, 2)); player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 20 * 60, 1)); }
                 break;
         }
-        String tier = safe < 10 ? "PROTOTIPO" : safe < 23 ? "CALIBRADO" : "SUPREMO";
+        String tier = safe < 10 ? "PROTOTIPO" : safe < 22 ? "CLASICO" : safe < 36 ? "ALIEN FORCE" : safe < 47 ? "ULTIMATE ALIEN" : safe < 63 ? "OMNIVERSE" : "ULTIMATE / REBOOT";
         player.displayClientMessage(new net.minecraft.util.text.StringTextComponent("§aOmnitrix " + tier + ": " + ALIENS[safe]), true);
         player.level.playSound(null, player.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundCategory.PLAYERS, 0.6F, 1.3F);
     }
