@@ -40,7 +40,7 @@ public final class AlienMorphRenderer {
         if (form == null || form < 0 || form >= 10) return;
 
         event.setCanceled(true);
-        float partial = event.getPartialTicks();
+        float partial = event.getPartialRenderTick();
         float limbSwing = player.animationPosition;
         float limbAmount = player.animationSpeed;
         AlienModel model = new AlienModel(form);
