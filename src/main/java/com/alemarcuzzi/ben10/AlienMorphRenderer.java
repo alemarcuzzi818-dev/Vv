@@ -532,8 +532,6 @@ public final class AlienMorphRenderer {
                     break;
             }
             // Contrast marks: the insignia is a separate color layer, not a flat skin tint.
-            addAccent(-2, 4, -2.8F, 4, 4, 1, 0.02F, 0.02F, 0.02F);
-            addAccent(-1, 5, -3.0F, 2, 2, 1, 0.25F, 0.95F, 0.12F);
             if (dark != 0) addAccent(-1, 10, -2.4F, 2, 2, 1,
                     ((dark >> 16) & 255) / 255.0F,
                     ((dark >> 8) & 255) / 255.0F,
