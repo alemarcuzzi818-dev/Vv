@@ -67,7 +67,7 @@ public class Ben10Mod {
     public Ben10Mod() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         ITEMS.register(modBus);
-        modBus.addListener(ClientHooks::setup);
+        DistExecutor.safeRunWhenOn(Dist.CLIENT, () -> () -> modBus.addListener(ClientHooks::setup));
         CHANNEL.registerMessage(0, MorphSyncPacket.class, MorphSyncPacket::encode, MorphSyncPacket::decode, MorphSyncPacket::handle);
         CHANNEL.registerMessage(1, TransformPacket.class, TransformPacket::encode, TransformPacket::decode, TransformPacket::handle);
         MinecraftForge.EVENT_BUS.register(new ServerEvents());
