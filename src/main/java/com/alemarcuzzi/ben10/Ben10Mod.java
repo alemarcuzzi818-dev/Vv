@@ -51,7 +51,16 @@ public class Ben10Mod {
     private static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MODID);
     public static final RegistryObject<Item> OMNITRIX = ITEMS.register("omnitrix",
             () -> new OmnitrixItem(new Item.Properties().stacksTo(1).tab(ItemGroup.TAB_TOOLS)));
-    public static final String[] ALIENS = {"Heatblast", "Four Arms", "Diamondhead", "XLR8", "Wildmutt", "Grey Matter", "Stinkfly", "Ripjaws", "Upgrade", "Ghostfreak"};
+    public static final String[] ALIENS = {
+        "Heatblast", "Four Arms", "Diamondhead", "XLR8", "Wildmutt", "Grey Matter", "Stinkfly", "Ripjaws", "Upgrade", "Ghostfreak",
+        "Cannonbolt", "Wildvine", "Blitzwolfer", "Snare-oh", "Frankenstrike", "Upchuck", "Ditto", "Eye Guy", "Way Big", "Spitter", "Buzzshock", "Arctiguana", "Feedback",
+        "Swampfire", "Echo Echo", "Humungousaur", "Jetray", "Big Chill", "Chromastone", "Brainstorm", "Spidermonkey", "Goop", "Alien X", "Lodestar", "Rath", "Armadrillo", "Terraspin", "NRG", "Water Hazard", "Clockwork"
+    };
+    private static int unlockedAlienCount(PlayerEntity player) {
+        if (player.experienceLevel >= 40) return ALIENS.length;
+        if (player.experienceLevel >= 20) return 23;
+        return 10;
+    }
 
     public Ben10Mod() {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
@@ -75,7 +84,11 @@ public class Ben10Mod {
 
     public static void transformNext(ServerPlayerEntity player) {
         int current = player.getPersistentData().getInt("ben10_form");
-        setForm(player, (current + 1) % ALIENS.length);
+        int unlocked = unlockedAlienCount(player);
+        if (current + 1 >= unlocked) current = -1;
+        setForm(player, current + 1);
+        if (unlocked == 10) player.displayClientMessage(new net.minecraft.util.text.StringTextComponent("§eCalibrado: alcanza nivel 20 para desbloquear 23 aliens."), true);
+        else if (unlocked == 23) player.displayClientMessage(new net.minecraft.util.text.StringTextComponent("§bSupremo: alcanza nivel 40 para desbloquear 40 formas."), true);
     }
 
     public static void setHuman(ServerPlayerEntity player) {
@@ -88,6 +101,11 @@ public class Ben10Mod {
     public static void setForm(ServerPlayerEntity player, int form) {
         clearFormEffects(player);
         int safe = Math.floorMod(form, ALIENS.length);
+        int unlocked = unlockedAlienCount(player);
+        if (safe >= unlocked) {
+            player.displayClientMessage(new net.minecraft.util.text.StringTextComponent("§cForma bloqueada. Necesitas más niveles de experiencia."), true);
+            return;
+        }
         player.getPersistentData().putInt("ben10_form", safe);
         switch (safe) {
             case 0: player.addEffect(new EffectInstance(Effects.FIRE_RESISTANCE, 20 * 60, 0)); player.addEffect(new EffectInstance(Effects.DAMAGE_BOOST, 20 * 60, 0)); break;
@@ -100,8 +118,19 @@ public class Ben10Mod {
             case 7: player.addEffect(new EffectInstance(Effects.WATER_BREATHING, 20 * 60, 0)); player.addEffect(new EffectInstance(Effects.DOLPHINS_GRACE, 20 * 60, 0)); break;
             case 8: player.addEffect(new EffectInstance(Effects.DIG_SPEED, 20 * 60, 2)); player.addEffect(new EffectInstance(Effects.DAMAGE_BOOST, 20 * 60, 1)); break;
             case 9: player.addEffect(new EffectInstance(Effects.INVISIBILITY, 20 * 60, 0)); player.addEffect(new EffectInstance(Effects.NIGHT_VISION, 20 * 60, 0)); break;
+            default:
+                if (safe == 10 || safe == 18 || safe == 19 || safe == 32) player.addEffect(new EffectInstance(Effects.DAMAGE_BOOST, 20 * 60, 2));
+                if (safe == 11 || safe == 23 || safe == 27 || safe == 36) player.addEffect(new EffectInstance(Effects.FIRE_RESISTANCE, 20 * 60, 0));
+                if (safe == 12 || safe == 14 || safe == 30) player.addEffect(new EffectInstance(Effects.JUMP, 20 * 60, 2));
+                if (safe == 13 || safe == 16 || safe == 24 || safe == 31) player.addEffect(new EffectInstance(Effects.MOVEMENT_SPEED, 20 * 60, 2));
+                if (safe == 17 || safe == 28 || safe == 37) player.addEffect(new EffectInstance(Effects.NIGHT_VISION, 20 * 60, 0));
+                if (safe == 20 || safe == 21 || safe == 29 || safe == 39) player.addEffect(new EffectInstance(Effects.MOVEMENT_SPEED, 20 * 60, 1));
+                if (safe == 22 || safe == 25 || safe == 33 || safe == 35) player.addEffect(new EffectInstance(Effects.DAMAGE_RESISTANCE, 20 * 60, 1));
+                if (safe == 26 || safe == 34 || safe == 38) player.addEffect(new EffectInstance(Effects.WATER_BREATHING, 20 * 60, 0));
+                break;
         }
-        player.displayClientMessage(new net.minecraft.util.text.StringTextComponent("§aOmnitrix: " + ALIENS[safe]), true);
+        String tier = safe < 10 ? "PROTOTIPO" : safe < 23 ? "CALIBRADO" : "SUPREMO";
+        player.displayClientMessage(new net.minecraft.util.text.StringTextComponent("§aOmnitrix " + tier + ": " + ALIENS[safe]), true);
         player.level.playSound(null, player.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundCategory.PLAYERS, 0.6F, 1.3F);
     }
 
